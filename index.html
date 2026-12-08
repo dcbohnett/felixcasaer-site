@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FelixCasaer.com — Freediving Resources</title>
+<meta name="description" content="FelixCasaer.com — freediving resources. Coming soon.">
+<style>
+  :root {
+    --deep: #03131f;
+    --ink: #071f30;
+    --foam: #eef7fa;
+    --mist: rgba(238, 247, 250, 0.72);
+    --line: rgba(238, 247, 250, 0.22);
+    --glow: #7fd6e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--deep);
+    color: var(--foam);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(20px, 4vw, 48px);
+    background: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* Photo layer, mirrored so the diver sits clear of the headline. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url("https://images.unsplash.com/photo-1628630500614-1c8924c99c3e?auto=format&fit=crop&w=2400&q=80") center / cover no-repeat;
+    transform: scaleX(-1);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(3,19,31,0.55) 0%, rgba(3,19,31,0.15) 35%, rgba(3,19,31,0.75) 100%);
+  }
+  .brand {
+    font-size: clamp(18px, 2vw, 22px);
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  .hero-body { max-width: 920px; padding-bottom: clamp(24px, 6vh, 72px); }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--glow);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 16px;
+    margin-bottom: 26px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  h1 {
+    font-size: clamp(44px, 9vw, 112px);
+    line-height: 0.98;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+  }
+  .lede {
+    margin-top: 22px;
+    font-size: clamp(17px, 2.1vw, 22px);
+    color: var(--mist);
+    max-width: 34em;
+  }
+  .scroll {
+    display: inline-block;
+    margin-top: 34px;
+    color: var(--foam);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+  .scroll:hover { border-color: var(--glow); color: var(--glow); }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(8px, 1.4vw, 18px);
+    padding: clamp(8px, 1.4vw, 18px);
+  }
+  .gallery figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    aspect-ratio: 3 / 4;
+    background: var(--ink);
+  }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s ease;
+  }
+  .gallery figure:hover img { transform: scale(1.04); }
+
+  /* Closing band */
+  .band {
+    text-align: center;
+    padding: clamp(56px, 10vw, 120px) 24px;
+    background: linear-gradient(180deg, var(--deep), var(--ink));
+  }
+  .band h2 {
+    font-size: clamp(28px, 4.6vw, 52px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .band p { margin-top: 14px; color: var(--mist); font-size: clamp(16px, 1.8vw, 19px); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px clamp(20px, 4vw, 48px) 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(238, 247, 250, 0.55);
+    background: var(--ink);
+  }
+  footer a { color: inherit; }
+  footer a:hover { color: var(--glow); }
+
+  @media (max-width: 720px) {
+    /* Phones: a lighter hero image, shifted so the whole diver stays in frame. */
+    .hero::before {
+      background-image: url("https://images.unsplash.com/photo-1628630500614-1c8924c99c3e?auto=format&fit=crop&w=1600&q=70");
+      background-size: auto 125%;
+      background-position: 31% 100%;
+    }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery figure { aspect-ratio: 4 / 3; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand serif">FelixCasaer.com</div>
+  <div class="hero-body">
+    <span class="eyebrow">Coming soon</span>
+    <h1 class="serif">Freediving Resources</h1>
+    <p class="lede">One breath, and the whole ocean below. A home for freediving resources is on its way.</p>
+    <a class="scroll" href="#below">Look below the surface</a>
+  </div>
+</header>
+
+<main id="below">
+  <section class="gallery" aria-label="Ocean and freediving photographs">
+    <figure><img loading="lazy" alt="A freediver ascending above a reef, surrounded by fish"
+      src="https://images.unsplash.com/photo-1602199926649-2e5e447bab97?auto=format&fit=crop&w=1100&q=80"></figure>
+    <figure><img loading="lazy" style="object-position: 85% center" alt="A freediver swimming beside a large school of fish"
+      src="https://images.unsplash.com/photo-1778343215246-7b46a7cd30ae?auto=format&fit=crop&w=1100&q=80"></figure>
+    <figure><img loading="lazy" alt="A diver in a column of bubbles in deep blue water"
+      src="https://images.unsplash.com/photo-1502209524164-acea936639a2?auto=format&fit=crop&w=1100&q=80"></figure>
+  </section>
+
+  <section class="band">
+    <h2 class="serif">FelixCasaer.com</h2>
+    <p>Freediving Resources — coming soon.</p>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 FelixCasaer.com</span>
+  <span>Photos:
+    <a href="https://unsplash.com/@sandbarproductions">Sandbar Productions</a>,
+    <a href="https://unsplash.com/@kirildobrev">Kiril Dobrev</a>,
+    <a href="https://unsplash.com/@mero_dnt">mero_dnt</a>,
+    <a href="https://unsplash.com/@jeremybishop">Jeremy Bishop</a>
+    on <a href="https://unsplash.com">Unsplash</a></span>
+</footer>
+
+</body>
+</html>
